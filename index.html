@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مِسْكُ الخِتَام - تصميم إسماعيل خليفة</title>
+<style>
+  :root {
+    --bg: #1a1b26; --card: #24283b; --head: #16161e; --txt: #c0caf5;
+    --muted: #565f89; --cyan: #7dcfff; --purp: #bb9af7; --green: #9ece6a;
+    --red: #f7768e; --gold: #e0af68;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  html, body { width: 100%; overflow-x: hidden; background: var(--bg); color: var(--txt); }
+  body { display: flex; justify-content: center; padding: clamp(14px, 3vw, 28px); min-height: 100vh; }
+
+  .app {
+    position: relative; width: 100%; max-width: 820px; display: flex; flex-direction: column; gap: 14px;
+    border: 2px solid var(--gold); border-radius: 24px; padding: clamp(16px, 3vw, 24px); background: var(--bg);
+    box-shadow: 0 0 0 5px var(--bg), 0 0 0 7px var(--cyan), 0 12px 30px rgba(0, 0, 0, 0.55);
+  }
+  .corner { position: absolute; color: var(--gold); font-size: 20px; line-height: 1; background: var(--bg); padding: 2px 6px; border-radius: 50%; z-index: 10; }
+  .c-tl { top: -12px; left: -12px; } .c-tr { top: -12px; right: -12px; }
+  .c-bl { bottom: -12px; left: -12px; } .c-br { bottom: -12px; right: -12px; }
+
+  .header { background: var(--head); border-radius: 18px; padding: clamp(12px, 2.5vw, 20px); border: 1px solid #2f354d; }
+  .app-logo { text-align: center; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px dashed #3b4261; }
+  .logo-title { font-size: clamp(26px, 5vw, 34px); font-weight: 700; color: var(--gold); }
+  .logo-sub { font-size: 13px; color: var(--cyan); margin-top: 4px; font-weight: 700; }
+  .clock-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+  .clock-time { font-size: clamp(20px, 4vw, 28px); color: var(--cyan); font-weight: 800; direction: ltr; }
+
+  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  @media (max-width: 370px) { .tabs { grid-template-columns: repeat(3, 1fr); } }
+  .tab { background: var(--card); color: var(--txt); border: none; padding: 10px 4px; border-radius: 10px; font-size: clamp(12px, 2.5vw, 15px); font-weight: 700; cursor: pointer; }
+  .tab.active { background: var(--cyan); color: var(--head); }
+
+  #view, #hList { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 650px) {
+    #view, #hList { grid-template-columns: repeat(2, 1fr); }
+    .box, .mushaf, .btn-full, .full-span, input[type="text"] { grid-column: 1 / -1; }
+  }
+  .card { background: var(--card); border-radius: 15px; padding: 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card.off { opacity: 0.5; }
+  .btn { border: none; padding: 8px 12px; border-radius: 10px; font-size: clamp(12px, 2.2vw, 14px); font-weight: 700; cursor: pointer; color: var(--head); }
+  .btn-p { background: var(--purp); } .btn-r { background: var(--red); } .btn-g { background: var(--green); } .btn-c { background: var(--cyan); }
+  .btn-full { width: 100%; padding: 12px; font-size: 14px; margin-bottom: 4px; }
+  .box { background: var(--card); border-radius: 16px; padding: 16px; text-align: center; }
+  .mushaf { background: var(--card); border-radius: 16px; padding: clamp(14px, 3vw, 24px); border: 1px solid #3b4261; }
+  .m-head { display: flex; justify-content: space-between; align-items: center; background: var(--head); padding: 10px 14px; border-radius: 12px; margin-bottom: 14px; color: var(--cyan); font-weight: 700; font-size: clamp(13px, 2.5vw, 16px); gap: 8px; }
+  .bism { text-align: center; font-size: clamp(20px, 3.5vw, 26px); color: var(--green); margin-bottom: 12px; font-weight: bold; }
+  .m-txt { font-size: clamp(19px, 3.2vw, 24px); line-height: 2.1; text-align: justify; }
+  .anum { color: var(--gold); font-size: clamp(16px, 2.5vw, 20px); margin: 0 4px; }
+  .footer-sig { text-align: center; padding-top: 12px; margin-top: 6px; border-top: 1px dashed #3b4261; font-size: 13px; color: var(--muted); }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; z-index: 99; padding: 16px; }
+  .m-box { background: var(--card); padding: 20px; border-radius: 18px; width: 100%; max-width: 380px; text-align: center; }
+  .m-box input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 10px; border: 1px solid var(--muted); background: var(--bg); color: var(--txt); text-align: center; font-size: 16px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <span class="corner c-tl">۞</span>
+  <span class="corner c-tr">۞</span>
+  <span class="corner c-bl">۞</span>
+  <span class="corner c-br">۞</span>
+
+  <div class="header">
+    <div class="app-logo">
+      <div class="logo-title">۞ مِسْـكُ الخِـتَـام ۞</div>
+      <div class="logo-sub">صَلاتُكَ • قُرْآنُكَ • أَذْكَارُكَ • صِحَّتُكَ</div>
+    </div>
+    <div class="clock-row">
+      <span style="font-size:18px; font-weight:700;">الوقت الحالي:</span>
+      <span class="clock-time" id="clk">00:00:00 PM</span>
+    </div>
+    <button class="btn btn-p btn-full" style="padding:8px; font-size:13px;" onclick="testNotif()">تفعيل واختبار صوت وإشعار التذكير</button>
+    <div class="tabs">
+      <button class="tab active" onclick="setTab('prayer', this)">الصلاة</button>
+      <button class="tab" onclick="setTab('workout', this)">التمارين</button>
+      <button class="tab" onclick="setTab('smoke', this)">التدخين</button>
+      <button class="tab" onclick="setTab('quran', this)">المصحف</button>
+      <button class="tab" onclick="setTab('hisn', this)">الأذكار</button>
+    </div>
+  </div>
+
+  <div id="view"></div>
+
+  <div class="footer-sig">
+    تصميم: <span style="color:var(--purp); font-weight:bold;">إسماعيل خليفة</span>
+  </div>
+</div>
+
+<div class="modal" id="fModal"><div class="m-box">
+  <h3 id="mTitle" style="color:var(--cyan);">تعديل الموعد</h3>
+  <input type="text" id="inName" placeholder="اسم التنبيه">
+  <input type="time" id="inTime">
+  <div style="display:flex; gap:8px;">
+    <button class="btn btn-c" style="flex:1; padding:10px;" onclick="saveModal()">حفظ</button>
+    <button class="btn btn-r" style="flex:1; padding:10px;" onclick="document.getElementById('fModal').style.display='none'">إلغاء</button>
+  </div>
+</div></div>
+
+<div class="modal" id="aModal"><div class="m-box" style="border:2px solid var(--red);">
+  <h3 style="color:var(--red);">حان الموعد الآن!</h3>
+  <p id="aTxt" style="font-size:18px; margin:15px 0; font-weight:bold;"></p>
+  <button class="btn btn-r btn-full" onclick="stopAlarm()">إيقاف التنبيه</button>
+</div></div>
+<audio id="adhanAudio" preload="auto"></audio>
+<script>
+let link = document.createElement('link');
+link.rel = 'stylesheet';
+link.href = "https://fonts." + "https://googleapis.com";
+document.head.appendChild(link);
+document.getElementById('adhanAudio').src = 'https://www.islamcan.' + 'com/audio/adhan/azan1.mp3';
+
+let tab = 'prayer', editIdx = -1, lastMin = '', beepInt = null, quran = [], qMode = 'index', hisn = [], hCat = -1, hCnt = {};
+let page = parseInt(localStorage.getItem('q_page')) || 1, sHrs = parseInt(localStorage.getItem('s_hrs')) || 12;
+let list = JSON.parse(localStorage.getItem('alarms')) || [
+  {title:'صلاة الفجر', time:'05:15', on:true, cat:'prayer'},
+  {title:'صلاة الظهر', time:'12:00', on:true, cat:'prayer'},
+  {title:'صلاة العصر', time:'15:10', on:true, cat:'prayer'},
+  {title:'صلاة المغرب', time:'17:30', on:true, cat:'prayer'},
+  {title:'صلاة العشاء', time:'18:50', on:true, cat:'prayer'},
+  {title:'موعد التمرين الرياضي', time:'20:00', on:true, cat:'workout'},
+  {title:'تذكير: صحتك أغلى من التدخين', time:'14:00', on:true, cat:'smoke'}
+];
+const wQuotes = ["الألم الذي تشعر به اليوم هو القوة التي ستشعر بها غداً.", "لا تتوقف عندما تتعب، توقف عندما تنتهي.", "ساعة تمرين هي 4% فقط من يومك!"];
+const sQuotes = ["بعد 20 دقيقة: يعود نبض قلبك وضغط دمك للمعدل الطبيعي.", "بعد 12 ساعة: ينخفض أول أكسيد الكربون السام في دمك للنصف.", "رئتاك تنظفان نفسيهما في كل نفس نقي تأخذه بدون دخان."];
+const qDuas = [
+  {t:"دعاء بدء التلاوة", b:"اللَّهُمَّ بِالْحَقِّ أَنْزَلْتَهُ وَبِالْحَقِّ نَزَلَ، اللَّهُمَّ عَظِّمْ رَغْبَتِي فِيهِ، وَاجْعَلْهُ نُوراً لِبَصَرِي، وَشِفَاءً لِصَدْرِي."},
+  {t:"دعاء ختم القرآن", b:"اللَّهُمَّ ارْحَمْنِي بِالقُرْءَانِ وَاجْعَلْهُ لِي إِمَاماً وَنُوراً وَهُدًى وَرَحْمَةً، اللَّهُمَّ ذَكِّرْنِي مِنْهُ مَا نَسِيتُ وَعَلِّمْنِي مِنْهُ مَا جَهِلْتُ."}
+];
+function save() { localStorage.setItem('alarms', JSON.stringify(list)); localStorage.setItem('s_hrs', sHrs); localStorage.setItem('q_page', page); }
+function fmt12(t) { let [h, m] = t.split(':').map(Number); return `${String(h%12||12).padStart(2,'0')}:${String(m).padStart(2,'0')} ${h<12?'ص':'م'}`; }
+
+setInterval(() => {
+  let d = new Date(), h = d.getHours(), m = String(d.getMinutes()).padStart(2,'0'), s = String(d.getSeconds()).padStart(2,'0');
+  document.getElementById('clk').textContent = `${String(h%12||12).padStart(2,'0')}:${m}:${s} ${h>=12?'PM':'AM'}`;
+  let cur = `${String(h).padStart(2,'0')}:${m}`;
+  if (lastMin !== cur) { let f = list.find(x => x.on && x.time === cur); if (f) { lastMin = cur; startAlarm(f.title); } }
+}, 1000);
+
+function beep() { let c = new (window.AudioContext||window.webkitAudioContext)(), o = c.createOscillator(); o.frequency.value=880; o.connect(c.destination); o.start(); setTimeout(()=>o.stop(),300); }
+function testNotif() { if("Notification" in window) Notification.requestPermission(); startAlarm("تجربة التذكير: النظام جاهز!"); }
+function startAlarm(t) {
+  document.getElementById('aTxt').textContent = t; document.getElementById('aModal').style.display = 'flex';
+  let ad = document.getElementById('adhanAudio');
+  if (t.includes('صلاة') && ad) { ad.currentTime=0; ad.play().catch(()=>{ beep(); beepInt=setInterval(beep,1000); }); }
+  else { beep(); beepInt = setInterval(beep, 1000); }
+  if ("Notification" in window && Notification.permission === "granted") new Notification("حان الموعد الآن!", {body: t});
+}
+function stopAlarm() { clearInterval(beepInt); let ad=document.getElementById('adhanAudio'); if(ad){ad.pause();ad.currentTime=0;} document.getElementById('aModal').style.display='none'; }
+function setTab(t, el) { tab=t; document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active')); el.classList.add('active'); render(); }
+function openModal(i) { editIdx=i; document.getElementById('mTitle').textContent=i>=0?'تعديل: '+list[i].title:'منبه جديد'; document.getElementById('inName').style.display=i>=0?'none':'block'; document.getElementById('inTime').value=i>=0?list[i].time:'16:30'; document.getElementById('fModal').style.display='flex'; }
+function saveModal() { let t=document.getElementById('inTime').value; if(!t)return; if(editIdx>=0)list[editIdx].time=t; else list.push({title:document.getElementById('inName').value.trim()||'تنبيه',time:t,on:true,cat:tab}); save(); document.getElementById('fModal').style.display='none'; render(); }
+fetch('quran.json').then(r=>r.json()).then(d=>{quran=d; if(tab==='quran')render();});
+fetch('hisn.json').then(r=>r.json()).then(d=>{hisn=d; if(tab==='hisn')render();});
+
+function filterHisn(q) {
+  let b = document.getElementById('hList'); if(!b) return; b.innerHTML='';
+  hisn.forEach((c, i) => { if(c.category.includes(q)) b.innerHTML += `<div class="card"><div><h3 style="color:var(--gold);font-size:14px;">${c.category}</h3><p style="font-size:12px;color:var(--cyan);">الأذكار: ${c.items.length}</p></div><button class="btn btn-p" onclick="hCat=${i};hCnt={};render();">فتح</button></div>`; });
+}
+
+function render() {
+  let v = document.getElementById('view'); v.innerHTML = '';
+  if (tab === 'hisn') {
+    if (!hisn.length) { v.innerHTML='<p style="text-align:center;">جاري تحميل حصن المسلم...</p>'; return; }
+    if (hCat === -1) { v.innerHTML = `<input type="text" placeholder="ابحث في حصن المسلم..." oninput="filterHisn(this.value)" style="width:100%;padding:10px;margin-bottom:10px;border-radius:10px;border:1px solid var(--muted);background:var(--head);color:var(--txt);"><div id="hList" class="full-span"></div>`; filterHisn(''); }
+    else {
+      let c = hisn[hCat]; v.innerHTML = `<div class="m-head full-span"><button class="btn btn-p" onclick="hCat=-1;render();">الفهرس</button><span>${c.category}</span></div>`;
+      c.items.forEach((it, idx) => { let k=`${hCat}_${idx}`, d=hCnt[k]||0, ok=d>=it.count; v.innerHTML += `<div class="mushaf" style="border-color:${ok?'var(--green)':'#3b4261'}"><p class="m-txt" style="font-size:18px;margin-bottom:10px;">${it.text}</p><button class="btn ${ok?'btn-g':'btn-c'} btn-full" style="margin:0;" onclick="if((hCnt['${k}']||0)<${it.count}){hCnt['${k}']=(hCnt['${k}']||0)+1;render();}">${ok?'تم بحمد الله':'تسبيح: '+d+' / '+it.count}</button></div>`; });
+    }
+    return;
+  }
+  if (tab === 'quran') {
+    v.innerHTML = `<div class="full-span" style="display:flex;gap:6px;margin-bottom:4px;"><button class="btn ${qMode==='index'?'btn-c':'btn-p'}" style="flex:1;padding:9px;" onclick="qMode='index';render();">الفهرس</button><button class="btn ${qMode==='read'?'btn-c':'btn-p'}" style="flex:1;padding:9px;" onclick="qMode='read';render();">صفحة (${page})</button><button class="btn ${qMode==='dua'?'btn-c':'btn-p'}" style="flex:1;padding:9px;" onclick="qMode='dua';render();">الأدعية</button></div>`;
+    if (qMode === 'dua') { qDuas.forEach(d=>v.innerHTML+=`<div class="mushaf"><h3 style="color:var(--gold);margin-bottom:8px;text-align:center;">${d.t}</h3><p class="m-txt" style="font-size:19px;">${d.b}</p></div>`); return; }
+    if (!quran.length) { v.innerHTML+='<p style="text-align:center;">جاري تحميل المصحف...</p>'; return; }
+    if (qMode === 'index') quran.forEach(s=>v.innerHTML+=`<div class="card"><div><h3 style="color:var(--gold);font-size:15px;">${s.id}. سورة ${s.name}</h3><p style="font-size:12px;color:var(--cyan);">${s.type==='meccan'?'مكية':'مدنية'} • الآيات: ${s.total_verses} • ص: ${s.start_page}</p></div><button class="btn btn-p" onclick="page=${s.start_page};qMode='read';save();render();">قراءة</button></div>`);
+    else {
+      let vs=[], names=[]; quran.forEach(s=>s.verses.forEach(a=>{if(a.page===page){if(!names.includes(s.name))names.push(s.name);vs.push({sId:s.id,vId:a.id,txt:a.text});}}));
+      let h=`<div class="mushaf"><div class="m-head"><button class="btn btn-p" onclick="if(page>1){page--;save();render();}">السابقة</button><span>${names.join(' / ')} (ص ${page})</span><button class="btn btn-p" onclick="if(page<604){page++;save();render();}">التالية</button></div><div class="m-txt">`;
+      vs.forEach(a=>{if(a.vId===1&&a.sId!==1&&a.sId!==9)h+=`<div class="bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;h+=`${a.txt.replace('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ','')} <span class="anum">(${a.vId})</span> `;});
+      v.innerHTML+=h+'</div></div>';
+    }
+    return;
+  }
+  if (tab === 'smoke') {
+    let d=Math.floor(sHrs/24), h=sHrs%24, m=((sHrs/24)*75).toFixed(1);
+    v.innerHTML += `<div class="box"><div style="font-size:18px;color:var(--green);font-weight:800;">صامد بدون تدخين: ${d} يوم و ${h} ساعة</div><div style="color:var(--cyan);margin:6px 0;">التوفير: ${m} جنيه</div><div style="background:var(--head);padding:8px;border-radius:8px;color:var(--gold);font-size:12px;margin-bottom:10px;">"${sQuotes[sHrs%sQuotes.length]}"</div><div style="display:flex;gap:8px;"><button class="btn btn-r" style="flex:1" onclick="sHrs=0;save();render();">تصفير</button><button class="btn btn-g" style="flex:2" onclick="sHrs++;save();render();">+ ساعة نجاح</button></div></div>`;
+  }
+  if (tab === 'workout') v.innerHTML += `<div class="box" style="padding:10px;"><p style="color:var(--gold);font-size:13px;font-weight:bold;">"${wQuotes[Math.floor(Math.random()*wQuotes.length)]}"</p></div>`;
+  if (tab !== 'prayer') v.innerHTML += `<button class="btn btn-p btn-full" onclick="openModal(-1)">+ إضافة موعد جديد</button>`;
+  list.forEach((it, i) => {
+    if (it.cat !== tab) return;
+    v.innerHTML += `<div class="card ${it.on?'':'off'}"><div><h3 style="font-size:15px;">${it.title}</h3><p style="color:var(--cyan);font-size:12px;">الموعد: ${fmt12(it.time)}</p></div><div style="display:flex;gap:5px;"><button class="btn ${it.on?'btn-g':'btn-r'}" onclick="list[${i}].on=!list[${i}].on;save();render();">${it.on?'مفعل':'مغلق'}</button><button class="btn btn-p" onclick="openModal(${i})">تعديل</button>${tab!=='prayer'?`<button class="btn btn-r" onclick="list.splice(${i},1);save();render();">حذف</button>`:''}</div></div>`;
+  });
+}
+render();
+</script>
+</body>
+</html>
